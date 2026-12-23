@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>藥師善意溝通・神秘客語音實戰特訓系統</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --orange: #c2410c;
+      --orange-bg: #fff7ed;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(160deg, #eef6f5 0%, #f8fafc 45%, #fdf6f0 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--primary-dark);
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .badge-err { background: #fee2e2; color: #991b1b; }
+    .badge-gray { background: #f1f5f9; color: #64748b; }
+    .badge-4c { background: #ede9fe; color: #5b21b6; }
+    .badge-std { background: #e0f2fe; color: #075985; }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 10px; }
+    .btn-danger { background: #fee2e2; color: var(--red); }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(226,232,240,0.8);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .hidden { display: none !important; }
+
+    .alert-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .alert-danger {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    /* Login */
+    .login-box {
+      max-width: 450px;
+      margin: 28px auto;
+      text-align: center;
+    }
+    .login-box h1 {
+      margin: 8px 0 6px;
+      font-size: 24px;
+      color: var(--primary-dark);
+    }
+    .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .field { text-align: left; margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #334155; }
+    .input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+      background: #fff;
+    }
+    .input:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
+
+    /* Dashboard Map */
+    .user-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0f766e, #14b8a6);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .stage-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stage-title { font-weight: 800; font-size: 16px; color: var(--primary-dark); }
+    .stage-desc { font-size: 13px; color: var(--muted); }
+    .dots-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .q-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 14px;
+      color: #475569;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+      transition: all 0.15s;
+    }
+    .q-dot:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .q-dot.passed { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .q-dot.tried { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .q-dot small { font-size: 10px; font-weight: 600; }
+
+    /* Question Screen */
+    .patient-box {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: linear-gradient(135deg, #f0fdfa, #fffbeb);
+      border: 1.5px solid #99f6e4;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #5eead4;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+    .speech-bubble { flex: 1; }
+    .q-text { font-size: 19px; font-weight: 800; color: #0f172a; margin: 4px 0 10px; }
+    .tts-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* Big Voice Mic Button */
+    .mic-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0 14px;
+      gap: 10px;
+    }
+    .mic-btn {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: #fff;
+      font-size: 36px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(15,118,110,0.32);
+      display: grid;
+      place-items: center;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .mic-btn:hover { transform: scale(1.04); }
+    .mic-btn:active { transform: scale(0.95); }
+    .mic-btn.recording {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.55); }
+      70% { box-shadow: 0 0 0 22px rgba(220,38,38,0); }
+      100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+    }
+    .mic-tip {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+    .mic-tip.active { color: #dc2626; }
+
+    /* Result Panel */
+    .result-box {
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 18px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+    }
+    .result-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .score-ring {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 24px;
+      border: 5px solid #22c55e;
+      color: #166534;
+      background: #f0fdf4;
+      flex-shrink: 0;
+    }
+    .score-ring.fail { border-color: #f59e0b; color: #92400e; background: #fffbeb; }
+    .criteria-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .crit-chip {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .crit-chip.miss { background: #fee2e2; color: #991b1b; }
+    .coach-note {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .std-answer-box {
+      margin-top: 12px;
+      background: #fff;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+    }
+    .c-blue { color: var(--blue); font-weight: 700; background: var(--blue-bg); padding: 1px 4px; border-radius: 4px; }
+    .c-orange { color: var(--orange); font-weight: 700; background: var(--orange-bg); padding: 1px 4px; border-radius: 4px; }
+    .c-green { color: var(--green); font-weight: 700; background: var(--green-bg); padding: 1px 4px; border-radius: 4px; }
+    .legend { font-size: 12px; color: var(--muted); margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Admin Modal & Tables */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.55);
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin: 14px 0; flex-wrap: wrap; }
+    .tab-btn { background: #f1f5f9; color: #334155; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .filter-pill { background: #f1f5f9; color: #334155; border: none; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .filter-pill.active { background: var(--primary-dark); color: #fff; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .kpi-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+    .kpi-val { font-size: 24px; font-weight: 900; color: var(--primary-dark); }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f8fafc; font-weight: 700; color: #334155; }
+    .table-wrap { overflow-x: auto; }
+    .spinner {
+      width: 18px; height: 18px; border: 3px solid rgba(255,255,255,0.4);
+      border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">💊</div>
+      <div>藥師善意溝通・神秘客特訓</div>
+    </div>
+    <div class="top-actions">
+      <span id="engineBadge" class="badge badge-warn">🔄 連線檢查中</span>
+      <button id="btnAdmin" class="btn btn-outline btn-sm" onclick="openAdminModal()">🛡️ 管理者後台</button>
+      <button id="btnLogout" class="btn btn-outline btn-sm hidden" onclick="logoutUser()">登出／切換員編</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LINE 內建瀏覽器提醒（台灣醫院常用 LINE 傳連結，LINE 內建瀏覽器常擋麥克風） -->
+    <div id="lineBrowserWarn" class="alert-box alert-danger hidden">
+      ⚠️ <strong>偵測到您正在用 LINE 內建瀏覽器開啟</strong>：LINE 內建瀏覽器可能會限制麥克風權限！<br/>
+      請點畫面角落的 <strong>「⋮」或「分享圖示」→「使用預設瀏覽器開啟（Chrome / Safari）」</strong>，即可流暢點擊大圓按鈕錄音作答。
+    </div>
+
+    <!-- 尚未設定 GAS 後端網址時的引導卡 -->
+    <section id="viewApiSetup" class="card login-box hidden">
+      <div style="font-size: 42px;">🔗</div>
+      <h1>尚未連結 GAS 後端網址</h1>
+      <p class="subtitle">請將您部署好的 Google Apps Script 網頁應用程式網址（<code>/exec</code> 結尾）貼入下方，或直接寫死在本檔案的 <code>DEFAULT_GAS_API_URL</code> 中再上傳至 GitHub Pages。</p>
+      <div class="field">
+        <label for="inputSetupApiUrl">GAS 網頁應用程式網址</label>
+        <input id="inputSetupApiUrl" class="input" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="saveInitialApiUrl()">儲存並測試連線</button>
+      <p id="setupApiMsg" style="font-size:13px; color:var(--red); margin-top:10px;"></p>
+    </section>
+
+    <!-- 0. 自動續登畫面 -->
+    <section id="viewResuming" class="card login-box hidden">
+      <div style="font-size: 40px;">🔐</div>
+      <h2 style="color:var(--primary-dark); margin:10px 0;">正在恢復您的登入狀態...</h2>
+      <p class="subtitle">偵測到 4 小時內有效登入憑證，為您自動載入雲端進度</p>
+    </section>
+
+    <!-- 1. 登入畫面（僅需員工編號） -->
+    <section id="viewLogin" class="card login-box">
+      <div style="font-size: 46px;">🏥🎙️</div>
+      <h1>藥師神秘客語音實戰特訓</h1>
+      <p class="subtitle">只要輸入<strong>員工編號</strong>即可自動帶出姓名開始語音闖關！<br/>登入後自動維持 <strong>4 小時</strong>有效，期間不需重複登入。</p>
+      <div id="staffAlert" class="alert-box hidden"></div>
+      <div class="field">
+        <label for="inputEmpId">員工編號</label>
+        <input id="inputEmpId" class="input" inputmode="text" placeholder="請輸入您的員工編號" autocomplete="off" />
+      </div>
+      <button id="btnLogin" class="btn btn-primary" style="width:100%; padding:13px; font-size:16px;" onclick="loginUser()">
+        登入並載入我的闖關進度
+      </button>
+      <p id="loginMsg" style="color:var(--red); font-size:13px; margin-top:10px; font-weight:600;"></p>
+    </section>
+
+    <!-- 2. 關卡總覽畫面 -->
+    <section id="viewMap" class="hidden">
+      <div class="card">
+        <div class="user-summary">
+          <div>
+            <div style="font-size:13px; color:var(--muted);" id="lblUserMeta">目前特訓藥師</div>
+            <div style="font-size:21px; font-weight:800;" id="lblUserTitle"></div>
+            <div style="font-size:12px; color:var(--primary); margin-top:2px;" id="lblSessionInfo"></div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <span id="lblStatusBadge" class="badge">進行中</span>
+            <button id="btnCert" class="btn btn-primary btn-sm hidden" onclick="openCertModal()">🏆 查看完考證書</button>
+            <button class="btn btn-primary btn-sm" onclick="startNextUnfinished()">▶ 繼續挑戰下一題</button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-top:12px; font-weight:700;">
+          <span id="lblProgressText">已通過 0 / 20 題（及格門檻 70 分）</span>
+          <span id="lblAvgScore">平均最高分：0 分</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="progressFill" class="progress-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div id="stageGrid" class="stage-grid"></div>
+    </section>
+
+    <!-- 3. 單題語音對答畫面 -->
+    <section id="viewQuestion" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="showMap()">← 返回關卡地圖</button>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span id="lblQStage" class="badge"></span>
+          <span id="lblQType" class="badge"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:13px; color:var(--muted); font-weight:700;" id="lblQNumber">第 1 / 20 題</div>
+
+        <div class="patient-box">
+          <div class="avatar" id="lblAvatar">👵</div>
+          <div class="speech-bubble">
+            <div style="font-size:12px; font-weight:700; color:var(--primary);">虛擬病患提問：</div>
+            <div class="q-text" id="lblQuestionText"></div>
+            <div class="tts-controls">
+              <button class="btn btn-primary btn-sm" onclick="speakQuestion()">🔊 播放病患語音</button>
+              <button class="btn btn-outline btn-sm" onclick="cycleSpeed()" id="btnSpeed">語速 1.0x</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="micFallbackHint" class="alert-box hidden">
+          💡 <strong>麥克風備案：</strong>若目前瀏覽器拒絕錄音權限，請確認網址為 <code>https://</code> 且未在 LINE 內建瀏覽器開啟；您也可以直接點下方輸入框，改用手機鍵盤的 🎙️ 語音輸入或打字作答。
+        </div>
+
+        <div class="mic-section">
+          <button id="btnMic" class="mic-btn" onclick="toggleMic()" title="按下開始說話">🎙️</button>
+          <div id="micStatus" class="mic-tip">點擊大圓形麥克風開始開口回答（講完再按一次停止）</div>
+        </div>
+
+        <div class="field">
+          <label for="txtAnswer">您的口語回答（語音轉文字後可直接微調同音錯字）</label>
+          <textarea id="txtAnswer" rows="4" placeholder="請按上方 🎙️ 麥克風說話，或直接在此輸入您對病患的回覆..."></textarea>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+          <label style="font-size:13px; color:var(--muted); display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="chkFastOffline" /> 極速離線模式（不經 AI 等待）
+          </label>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" onclick="clearAnswer()">清空</button>
+            <button id="btnSubmit" class="btn btn-primary" onclick="submitAnswer()">送出評分 ✨</button>
+          </div>
+        </div>
+
+        <!-- 評分結果區 -->
+        <div id="resultBox" class="result-box hidden">
+          <div class="result-head">
+            <div id="scoreRing" class="score-ring">0</div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong id="lblPassTitle" style="font-size:18px;"></strong>
+                <span id="lblUsedEngine" class="badge"></span>
+              </div>
+              <div class="criteria-list" id="criteriaList"></div>
+            </div>
+          </div>
+
+          <div class="coach-note">
+            <div style="margin-bottom:6px;">🌟 <strong>教練肯定：</strong><span id="lblPositive"></span></div>
+            <div>💡 <strong>精進建議：</strong><span id="lblSuggestion"></span></div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <button class="btn btn-outline btn-sm" onclick="toggleStdAnswer()" id="btnToggleStd">📖 查看參考標準口語版</button>
+            <div id="stdAnswerBox" class="std-answer-box hidden">
+              <div id="stdAnswerHtml"></div>
+              <div id="stdLegend" class="legend hidden">
+                <span><span class="c-blue">藍色</span>＝同理感受與需要</span>
+                <span><span class="c-orange">橘色</span>＝共同需要</span>
+                <span><span class="c-green">綠色</span>＝禮貌請求</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="retryQuestion()">🔄 重新挑戰這題</button>
+            <button class="btn btn-primary" onclick="goNextQuestion()">下一題 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 完考證書視窗 -->
+  <div id="certModal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:520px; text-align:center;">
+      <div style="font-size:56px;">🏆🎉</div>
+      <h2 style="color:var(--primary-dark); margin:8px 0;">恭喜完成神秘客語音實戰特訓！</h2>
+      <p style="color:var(--muted); font-size:14px;">所有 20 題已全數達標並自動寫入單位雲端完考名單</p>
+      <div style="background:#f0fdfa; border:2px solid #5eead4; border-radius:14px; padding:16px; margin:16px 0;">
+        <div style="font-size:20px; font-weight:900;" id="certName"></div>
+        <div style="font-size:14px; color:#334155; margin-top:6px;" id="certStats"></div>
+      </div>
+      <button class="btn btn-primary" onclick="closeCertModal()">太棒了，關閉視窗</button>
+    </div>
+  </div>
+
+  <!-- 管理者後台視窗 -->
+  <div id="adminModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0; font-size:20px; color:var(--primary-dark);">🛡️ 管理者後台儀表板</h2>
+        <button class="btn btn-outline btn-sm" onclick="closeAdminModal()">關閉</button>
+      </div>
+
+      <!-- 密碼登入 -->
+      <div id="adminAuthBox" style="margin-top:18px;">
+        <div class="field">
+          <label>請輸入管理者密碼（預設：pharmacy2026）</label>
+          <input id="inputAdminPwd" type="password" class="input" placeholder="輸入密碼" />
+        </div>
+        <button class="btn btn-primary" onclick="loadAdminData()">驗證並開啟後台</button>
+        <p id="adminAuthMsg" style="color:var(--red); font-size:13px;"></p>
+      </div>
+
+      <!-- 後台主內容 -->
+      <div id="adminContent" class="hidden">
+        <div id="adminStaffAlert" class="alert-box hidden" style="margin-top:12px;"></div>
+        <div class="tabs">
+          <button class="btn btn-sm tab-btn active" onclick="switchAdminTab('summary', this)">📊 全單位完考進度</button>
+          <button class="btn btn-sm tab-btn" onclick="switchAdminTab('logs', this)">📝 最近答題明細</button>
+          <button class="btn btn-sm tab-btn" onclick="switchAdminTab('settings', this)">🔑 AI 金鑰與後端連線</button>
+        </div>
+
+        <!-- 分頁 1：完考統計 -->
+        <div id="tabSummary">
+          <div class="kpi-grid" id="adminKpis"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+            <strong>人員完考進度名冊（依試算表「人員名單」工作表）</strong>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="loadAdminData()">🔄 重新整理</button>
+              <button class="btn btn-primary btn-sm" onclick="exportCsv()">📥 匯出 CSV（Excel 不亂碼）</button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <button class="filter-pill active" onclick="setAdminFilter('all', this)">全部人員</button>
+            <button class="filter-pill" onclick="setAdminFilter('pharmacist', this)">僅看藥師</button>
+            <button class="filter-pill" onclick="setAdminFilter('unfinished', this)">尚未完考</button>
+            <button class="filter-pill" onclick="setAdminFilter('done', this)">已完考</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>員編</th><th>姓名</th><th>組別／職稱</th><th>進度</th><th>平均最高分</th><th>狀態</th><th>最後更新</th></tr>
+              </thead>
+              <tbody id="tblUsers"></tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:20px 0 8px; font-size:15px;">⚠️ 單位最常失分題目（Top 5）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>題號</th><th>病患提問</th><th>作答次數</th><th>平均分</th><th>未通過率</th></tr>
+              </thead>
+              <tbody id="tblWeak"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 分頁 2：答題明細 -->
+        <div id="tabLogs" class="hidden">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>時間</th><th>員編／姓名</th><th>題號</th><th>藥師回答</th><th>分數</th><th>引擎</th></tr>
+              </thead>
+              <tbody id="tblLogs"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 分頁 3：API Key 與 GAS 網址設定 -->
+        <div id="tabSettings" class="hidden">
+          <div class="card" style="background:#f8fafc; box-shadow:none; margin-bottom:14px;">
+            <p style="margin-top:0; font-size:14px;">
+              <strong>Gemini AI 狀態：</strong><span id="lblKeyStatus"></span>
+            </p>
+            <p style="font-size:13px; color:var(--muted);">
+              金鑰只會安全儲存在 Google 雲端後台，<strong>全單位所有藥師打開網頁都能直接共用最新 Gemini AI 語意評分</strong>，不會外洩在前端原始碼中。
+            </p>
+            <div class="field">
+              <label>輸入新的 Gemini API Key</label>
+              <input id="inputApiKey" type="password" class="input" placeholder="AIzaSy... 或 AQ..." />
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="saveApiKey(false)">💾 安全儲存金鑰</button>
+              <button class="btn btn-outline btn-sm" onclick="testApiKey()">🧪 測試 AI 連線</button>
+              <button class="btn btn-danger btn-sm" onclick="saveApiKey(true)">清除金鑰（改用純離線引擎）</button>
+            </div>
+            <p id="settingsMsg" style="font-size:13px; margin-top:10px; font-weight:600;"></p>
+          </div>
+
+          <div class="card" style="background:#f8fafc; box-shadow:none;">
+            <div class="field">
+              <label>目前連線的 GAS 後端網址</label>
+              <input id="inputAdminGasUrl" class="input" style="font-size:13px;" />
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="updateGasUrlFromAdmin()">更新本機連線網址</button>
+              <button class="btn btn-primary btn-sm" onclick="copyShareUrl()">📋 複製含設定的分享網址</button>
+            </div>
+            <p id="gasUrlMsg" style="font-size:12px; color:var(--muted); margin-top:8px;">
+              建議將 GAS 網址直接填入 <code>index.html</code> 程式碼中的 <code>DEFAULT_GAS_API_URL</code>，大家打開短網址就能直接用！
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 【管理者必改設定】請將您的 Google Apps Script 網頁應用程式網址貼進下方引號內
+    // 例如：const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbxxxx.../exec";
+    // =========================================================================
+    const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbxG6Xl8yw9JbTcICnNlqbjfNmWSu8Sh-5LNoG9UcG8zjPZPdbPdcsnKu7w0UyRDL5ybfw/exec";
+
+    const SESSION_STORAGE_KEY = 'PHARM_MYSTERY_SESSION_PLANB';
+    const API_URL_STORAGE_KEY = 'PHARM_MYSTERY_GAS_URL_PLANB';
+
+    const STAGES = [
+      { id: 1, title: '關卡一：院內動線與領藥指引', desc: '快速準確指引地點、窗口與先後順序（5 題一般回覆）', range: [1, 5] },
+      { id: 2, title: '關卡二：慢箋與處方規則', desc: '清楚說明慢箋次數、分月領藥與急診開藥原則（5 題）', range: [6, 10] },
+      { id: 3, title: '關卡三：用藥諮詢與彈性領藥', desc: '展現專業指導並化解趕時間焦慮（5 題）', range: [11, 15] },
+      { id: 4, title: '關卡四：高張力情緒與爭議降溫', desc: '運用 4C 善意溝通化解換藥、少藥與久候衝突（5 題全 4C）', range: [16, 20] }
+    ];
+
+    const QUESTIONS = [
+      { id: 1, stage: '關卡一：院內動線與領藥指引', type: '一般標準回覆', avatar: '👴',
+        q: '請問一般注射室在哪裡？',
+        std: '您好，1F注射室是在藥局的左後方，往服務台方向走就能看到。',
+        stdHtml: '您好，<strong>1F 注射室是在藥局的左後方</strong>，往服務台方向走就能看到。' },
+      { id: 2, stage: '關卡一：院內動線與領藥指引', type: '一般標準回覆', avatar: '👩',
+        q: '領藥號碼是 8XXX，應該到哪一個窗口？',
+        std: '您好，這是兒科的領藥號碼，請往19號領藥窗口領藥，謝謝。',
+        stdHtml: '您好，這是<strong>兒科的領藥號碼</strong>，請往 <strong>19 號領藥窗口</strong>領藥，謝謝。' },
+      { id: 3, stage: '關卡一：院內動線與領藥指引', type: '一般標準回覆', avatar: '👨',
+        q: '預防針要到藥局領取嗎？',
+        std: '您好，目前疫苗開立後不需要到藥局領取，直接至4樓的預防注射室施打，謝謝！',
+        stdHtml: '您好，目前疫苗開立後<strong>不需要到藥局領取</strong>，直接至 <strong>4 樓的預防注射室</strong>施打，謝謝！' },
+      { id: 4, stage: '關卡一：院內動線與領藥指引', type: '一般標準回覆', avatar: '👵',
+        q: '胰島素空針應該在哪裡領取？',
+        std: '您好，目前胰島素空針請至1F藥局後方的注射室領取，謝謝！',
+        stdHtml: '您好，目前胰島素空針請至 <strong>1F 藥局後方的注射室</strong>領取，謝謝！' },
+      { id: 5, stage: '關卡一：院內動線與領藥指引', type: '一般標準回覆', avatar: '🧑',
+        q: '我是先打針還是先領藥？',
+        std: '您好，請先在藥局窗口領藥後再帶著針劑藥品至1F藥局後方的注射室打針，謝謝！',
+        stdHtml: '您好，請<strong>先在藥局窗口領藥</strong>，再帶著針劑藥品至 <strong>1F 藥局後方的注射室打針</strong>，謝謝！' },
+      { id: 6, stage: '關卡二：慢箋與處方規則', type: '一般標準回覆', avatar: '👴',
+        q: '慢性病連續處方箋是不是都能領三次藥？',
+        std: '您好，連續處方箋可以領幾次，會依醫師開立內容及相關規定而有所不同。我先幫您看這張處方箋標示的次數和日期，讓您清楚知道後續怎麼領藥。',
+        stdHtml: '您好，連續處方箋可以領幾次，會<strong>依醫師開立內容及相關規定而有所不同</strong>。我先幫您看這張處方箋標示的次數和日期，讓您清楚知道後續怎麼領藥。' },
+      { id: 7, stage: '關卡二：慢箋與處方規則', type: '4C善意溝通', avatar: '👵',
+        q: '為什麼這張慢性病連續處方箋只剩兩次可以領？',
+        std: '您好，處方箋上的次數標示有時候確實很容易讓人搞混。我先幫您看一下這張處方箋的領藥紀錄，避免您漏領到藥喔！因為看診開立當天通常就已經領過「第一次」了，所以後續剩餘的次數會扣掉那一次；方便借我看一下單子，我馬上幫您算清楚目前還能再領幾次好嗎？',
+        stdHtml: '您好，<span class="c-blue">處方箋上的次數標示有時候確實很容易讓人搞混。</span><span class="c-orange">我先幫您看一下領藥紀錄，避免您漏領到藥喔！</span>因為看診當天通常就已經領過「第一次」了，所以剩餘次數會扣掉那一次；<span class="c-green">方便借我看一下單子，我馬上幫您算清楚還能再領幾次好嗎？</span>' },
+      { id: 8, stage: '關卡二：慢箋與處方規則', type: '一般標準回覆', avatar: '👨',
+        q: '醫師開了三個月慢箋，為什麼今天只拿到一個月？',
+        std: '您好，慢性病連續處方箋採分月調劑，因此今天領到的是一個月的藥量；下一次的領藥時會再領到下一個月的藥品。',
+        stdHtml: '您好，慢性病連續處方箋採<strong>分月調劑</strong>，因此今天領到的是一個月的藥量；<strong>下一次領藥時</strong>會再領到下一個月的藥品。' },
+      { id: 9, stage: '關卡二：慢箋與處方規則', type: '一般標準回覆', avatar: '👵',
+        q: '慢性病連續處方箋下次領藥要怎麼辦？',
+        std: '您好，請根據慢性處方箋上的回領次數及日期，帶著健保卡及慢性處方箋來回領，謝謝。',
+        stdHtml: '您好，請根據慢性處方箋上的<strong>回領次數及日期</strong>，帶著<strong>健保卡及慢性處方箋</strong>來回領，謝謝。' },
+      { id: 10, stage: '關卡二：慢箋與處方規則', type: '一般標準回覆', avatar: '🧑',
+        q: '急診為什麼只開兩天的藥？',
+        std: '您好，我先幫您確認處方。急診用藥主要是針對這次就醫的急性狀況，實際開立天數由醫師依病情決定。如果您還需要持續治療，可以再與醫師討論後續追蹤與用藥安排。',
+        stdHtml: '您好，我先幫您確認處方。急診用藥主要是針對<strong>這次就醫的急性狀況</strong>，實際天數由醫師依病情決定。若還需要持續治療，可以再與醫師討論後續追蹤與用藥安排。' },
+      { id: 11, stage: '關卡三：用藥諮詢與彈性領藥', type: '一般標準回覆', avatar: '👩',
+        q: '藥袋寫「需要時使用」，到底什麼時候要吃？',
+        std: '您好，「需要時使用」是指符合醫師開立的特定情況才使用。請讓我確認這一包是什麼藥，我再告訴您什麼狀況可以吃、每次要吃多少，以及要間隔多久。',
+        stdHtml: '您好，「需要時使用」是指<strong>符合醫師開立的特定情況</strong>才使用。請讓我確認這一包是什麼藥，我再告訴您<strong>什麼狀況可以吃、每次吃多少、以及間隔多久</strong>。' },
+      { id: 12, stage: '關卡三：用藥諮詢與彈性領藥', type: '4C善意溝通', avatar: '👴',
+        q: '我想詢問藥物怎麼吃，藥師可以幫忙嗎？',
+        std: '當然可以，沒問題！看您想把吃法問清楚，一定是希望回家吃藥能安心對不對？為了幫您對清楚、不要吃錯，您想問哪一顆藥呢？藥袋或處方箋方便借我看一下嗎？我對好馬上跟您說明！',
+        stdHtml: '當然可以，沒問題！<span class="c-blue">看您想把吃法問清楚，一定是希望回家吃藥能安心對不對？</span><span class="c-orange">為了幫您對清楚、不要吃錯，</span><span class="c-green">您想問哪一顆藥呢？藥袋或處方箋方便借我看一下嗎？</span>我對好馬上跟您說明！' },
+      { id: 13, stage: '關卡三：用藥諮詢與彈性領藥', type: '4C善意溝通', avatar: '👨',
+        q: '上午沒空，可以晚上再來領藥嗎？',
+        std: '您好，您現在趕時間，一定很急對不對？為了不讓您在這邊乾等，我們 24 小時都能領藥喔！您可以晚上再帶健保卡跟領藥單來領藥，這樣會不會比較方便？',
+        stdHtml: '您好，<span class="c-blue">您現在趕時間，一定很急對不對？</span><span class="c-orange">為了不讓您在這邊乾等，</span>我們 <strong>24 小時都能領藥</strong>喔！您可以晚上再帶健保卡跟領藥單來領藥，<span class="c-green">這樣會不會比較方便？</span>' },
+      { id: 14, stage: '關卡三：用藥諮詢與彈性領藥', type: '4C善意溝通', avatar: '👩',
+        q: '今天沒空，能改天再來領藥嗎？',
+        std: '您好，現在在忙、沒辦法在現場等沒關係喔！為了讓您好安排時間，也不會耽誤到吃藥，您的藥我們調劑好會幫您留 3 天！這 3 天內，有空再帶健保卡跟領藥單來拿，就不用重新排隊等包藥囉，好嗎？',
+        stdHtml: '您好，<span class="c-blue">現在在忙、沒辦法在現場等沒關係喔！</span><span class="c-orange">為了讓您好安排時間，也不會耽誤到吃藥，</span>您的藥調劑好會幫您留 <strong>3 天</strong>！<span class="c-green">這 3 天內有空再帶健保卡跟領藥單來拿，就不用重新排隊囉，好嗎？</span>' },
+      { id: 15, stage: '關卡三：用藥諮詢與彈性領藥', type: '一般標準回覆', avatar: '🚗',
+        q: '車子在外面等，可以先把藥給我嗎？',
+        std: '您好，了解您趕時間，我先幫您確認這張處方目前的進度，盡量幫您處理，請稍等，謝謝！',
+        stdHtml: '您好，<strong>了解您趕時間</strong>，我先幫您<strong>確認這張處方目前的進度</strong>，盡量幫您處理，請稍等，謝謝！' },
+      { id: 16, stage: '關卡四：高張力情緒與爭議降溫', type: '4C善意溝通', avatar: '😠',
+        q: '醫師開的藥和上次不同，藥局可以直接換回原本的嗎？',
+        std: '您好，吃習慣的藥突然換了，心裡一定會覺得不安心、想問清楚對不對？為了讓您吃得安心，雖然我們沒辦法直接幫您換回原本的藥，一定要照醫師開的調劑，但我可以先幫您看看這兩次差在哪裡，有需要我也幫您問醫師。藥袋方便借我看一下嗎？',
+        stdHtml: '您好，<span class="c-blue">吃習慣的藥突然換了，心裡一定會覺得不安心、想問清楚對不對？</span><span class="c-orange">為了讓您吃得安心，</span>雖然我們沒辦法直接換回原本的藥，一定要照醫師開的調劑，但我可以先幫您看兩次差在哪裡，有需要也能幫您問醫師。<span class="c-green">藥袋方便借我看一下嗎？</span>' },
+      { id: 17, stage: '關卡四：高張力情緒與爭議降溫', type: '4C善意溝通', avatar: '😤',
+        q: '我的姓名都寫在藥袋上了，為什麼還要再問？',
+        std: '您好，看診到現在已經被問過好幾次，一定覺得很麻煩對不對？因為同名同姓的人真的滿多的，為了怕發錯人、拿錯藥，方便再跟我確認一次您的出生年月日嗎？',
+        stdHtml: '您好，<span class="c-blue">看診到現在已經被問過好幾次，一定覺得很麻煩對不對？</span><span class="c-orange">因為同名同姓的人真的滿多的，為了怕發錯人、拿錯藥，</span><span class="c-green">方便再跟我確認一次您的出生年月日嗎？</span>' },
+      { id: 18, stage: '關卡四：高張力情緒與爭議降溫', type: '4C善意溝通', avatar: '😟',
+        q: '我今天領到的藥品數量不夠，怎麼辦？',
+        std: '您好，發現藥好像少了，一定很著急、擔心不夠吃對不對？還讓您特地多跑一趟，真的不好意思。為了讓您的藥量都對、吃得安心，藥袋跟處方箋方便借我看一下嗎？我馬上幫您核對，如果真的有少，我們立刻幫您處理好，好嗎？',
+        stdHtml: '您好，<span class="c-blue">發現藥好像少了，一定很著急、擔心不夠吃對不對？還讓您特地多跑一趟，真的不好意思。</span><span class="c-orange">為了讓您的藥量都對、吃得安心，</span><span class="c-green">藥袋跟處方箋方便借我看一下嗎？</span>我馬上幫您核對，如果真的有少，我們立刻幫您處理好，<span class="c-green">好嗎？</span>' },
+      { id: 19, stage: '關卡四：高張力情緒與爭議降溫', type: '4C善意溝通', avatar: '😕',
+        q: '我上次領的藥數量不夠，現在可以補嗎？',
+        std: '您好，上次的藥有疑問還要特地跑一趟，一定很困擾。為了幫您查清楚、讓您安心，健保卡或藥袋先借我看一下好嗎？我馬上幫您查上次的發藥紀錄，確認完立刻跟您說明怎麼處理！',
+        stdHtml: '您好，<span class="c-blue">上次的藥有疑問還要特地跑一趟，一定很困擾。</span><span class="c-orange">為了幫您查清楚、讓您安心，</span><span class="c-green">健保卡或藥袋先借我看一下好嗎？</span>我馬上幫您查上次的發藥紀錄，確認完立刻跟您說明怎麼處理！' },
+      { id: 20, stage: '關卡四：高張力情緒與爭議降溫', type: '4C善意溝通', avatar: '🤱',
+        q: '為什麼磨粉、分包藥品需要等這麼久？',
+        std: '不好意思讓您等這麼久，急著拿藥回去給家人吃一定很著急。因為這份處方要磨粉分包，為了讓每一包藥量都準確、吃得安心，會比一般調劑久一點。領藥單方便借我看一下嗎？我馬上幫您確認進度，好了立刻叫您！',
+        stdHtml: '<span class="c-blue">不好意思讓您等這麼久，急著拿藥回去給家人吃一定很著急。</span>因為這份處方要磨粉分包，<span class="c-orange">為了讓每一包藥量都準確、吃得安心，</span>會比一般調劑久一點。<span class="c-green">領藥單方便借我看一下嗎？</span>我馬上幫您確認進度，好了立刻叫您！' }
+    ];
+
+    const state = {
+      gasUrl: '',
+      token: '',
+      expiresAt: 0,
+      user: null,
+      progress: null,
+      currentQId: 1,
+      ttsRates: [0.9, 1.0, 1.15],
+      rateIdx: 1,
+      isRecording: false,
+      recognition: null,
+      adminPwd: '',
+      adminCache: null,
+      adminFilter: 'all',
+      shownCert: false,
+      sessionTimer: null
+    };
+
+    function resolveGasUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const fromParam = (params.get('api') || '').trim();
+      if (fromParam) {
+        try { localStorage.setItem(API_URL_STORAGE_KEY, fromParam); } catch (e) {}
+        return fromParam;
+      }
+      if (DEFAULT_GAS_API_URL && DEFAULT_GAS_API_URL.trim()) {
+        return DEFAULT_GAS_API_URL.trim();
+      }
+      try {
+        const saved = (localStorage.getItem(API_URL_STORAGE_KEY) || '').trim();
+        if (saved) return saved;
+      } catch (e) {}
+      return '';
+    }
+
+    async function callApi(action, payload = {}, timeoutMs = 20000) {
+      if (!state.gasUrl) {
+        throw new Error('尚未設定 GAS 後端網址');
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        // 使用 text/plain 以符合 CORS simple request，避開 OPTIONS preflight
+        const res = await fetch(state.gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(Object.assign({ action: action }, payload)),
+          redirect: 'follow',
+          signal: controller.signal
+        });
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (e) {
+          throw new Error('後端未回傳有效 JSON，請確認 GAS 部署權限是否設為「所有人」且已使用方案 B 的 Code.gs');
+        }
+        return data;
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          throw new Error('連線逾時，請檢查網路狀態後再試一次');
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function saveStoredSession(token, expiresAt) {
+      try { localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ token, expiresAt })); } catch (e) {}
+    }
+
+    function readStoredSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.token || !parsed.expiresAt || Date.now() >= parsed.expiresAt) {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+          return null;
+        }
+        return parsed;
+      } catch (e) { return null; }
+    }
+
+    function clearStoredSession() {
+      try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // 偵測 LINE 內建瀏覽器，主動提示改用系統預設瀏覽器開啟
+      if (/Line\//i.test(navigator.userAgent || '')) {
+        document.getElementById('lineBrowserWarn').classList.remove('hidden');
+      }
+
+      document.getElementById('inputEmpId').addEventListener('keydown', e => {
+        if (e.key === 'Enter') loginUser();
+      });
+      document.getElementById('inputAdminPwd').addEventListener('keydown', e => {
+        if (e.key === 'Enter') loadAdminData();
+      });
+
+      state.gasUrl = resolveGasUrl();
+      if (!state.gasUrl) {
+        document.getElementById('viewLogin').classList.add('hidden');
+        document.getElementById('viewApiSetup').classList.remove('hidden');
+        const b = document.getElementById('engineBadge');
+        b.textContent = '⚠️ 待設定後端網址';
+        b.className = 'badge badge-warn';
+        return;
+      }
+
+      initApp();
+    });
+
+    async function saveInitialApiUrl() {
+      const url = document.getElementById('inputSetupApiUrl').value.trim();
+      const msg = document.getElementById('setupApiMsg');
+      msg.textContent = '';
+      if (!url || !url.startsWith('https://script.google.com/')) {
+        msg.textContent = '請貼上正確的 Google Apps Script 網址（https://script.google.com/macros/s/.../exec）';
+        return;
+      }
+      state.gasUrl = url;
+      try { localStorage.setItem(API_URL_STORAGE_KEY, url); } catch (e) {}
+      msg.style.color = 'var(--muted)';
+      msg.textContent = '測試連線中...';
+      try {
+        const res = await callApi('status');
+        if (res && res.ok) {
+          document.getElementById('viewApiSetup').classList.add('hidden');
+          document.getElementById('viewLogin').classList.remove('hidden');
+          initApp();
+        } else {
+          msg.style.color = 'var(--red)';
+          msg.textContent = '連線失敗：' + (res && res.message ? res.message : '未知錯誤');
+        }
+      } catch (err) {
+        msg.style.color = 'var(--red)';
+        msg.textContent = '連線失敗：' + err.message;
+      }
+    }
+
+    function initApp() {
+      callApi('status')
+        .then(res => {
+          const b = document.getElementById('engineBadge');
+          if (res && res.ok) {
+            b.textContent = res.hasApiKey ? '🟢 雲端同步＋Gemini AI' : '🟢 雲端同步＋智慧離線引擎';
+            b.className = 'badge badge-ok';
+            if (!res.staffReady && res.staffError) {
+              const alertEl = document.getElementById('staffAlert');
+              alertEl.textContent = '⚠️ ' + res.staffError;
+              alertEl.classList.remove('hidden');
+            }
+          } else {
+            b.textContent = '⚠️ 後端異常';
+            b.className = 'badge badge-err';
+          }
+        })
+        .catch(err => {
+          const b = document.getElementById('engineBadge');
+          b.textContent = '❌ 無法連線後端';
+          b.className = 'badge badge-err';
+          const alertEl = document.getElementById('staffAlert');
+          alertEl.textContent = '⚠️ 後端連線失敗：' + err.message;
+          alertEl.classList.remove('hidden');
+        });
+
+      const saved = readStoredSession();
+      if (saved && saved.token) {
+        document.getElementById('viewLogin').classList.add('hidden');
+        document.getElementById('viewResuming').classList.remove('hidden');
+        callApi('resume', { token: saved.token })
+          .then(res => {
+            document.getElementById('viewResuming').classList.add('hidden');
+            if (res && res.ok) {
+              applyLoggedInSession(res);
+            } else {
+              clearStoredSession();
+              document.getElementById('viewLogin').classList.remove('hidden');
+              if (res && res.message) {
+                document.getElementById('loginMsg').textContent = res.message;
+              }
+            }
+          })
+          .catch(() => {
+            document.getElementById('viewResuming').classList.add('hidden');
+            document.getElementById('viewLogin').classList.remove('hidden');
+          });
+      }
+    }
+
+    function applyLoggedInSession(res) {
+      state.token = res.token;
+      state.expiresAt = res.expiresAt;
+      state.user = res.user;
+      state.progress = res.progress;
+      state.shownCert = (res.progress.completedCount >= 20);
+      saveStoredSession(res.token, res.expiresAt);
+      document.getElementById('btnLogout').classList.remove('hidden');
+      startSessionCountdown();
+      showMap();
+    }
+
+    function startSessionCountdown() {
+      if (state.sessionTimer) clearInterval(state.sessionTimer);
+      const updateLabel = () => {
+        const el = document.getElementById('lblSessionInfo');
+        if (!el || !state.expiresAt) return;
+        const leftMs = state.expiresAt - Date.now();
+        if (leftMs <= 0) {
+          handleSessionExpired('登入狀態已超過 4 小時，請重新輸入員編登入。');
+          return;
+        }
+        const totalMin = Math.ceil(leftMs / 60000);
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        const expDate = new Date(state.expiresAt);
+        const hh = String(expDate.getHours()).padStart(2, '0');
+        const mm = String(expDate.getMinutes()).padStart(2, '0');
+        el.textContent = `🔐 登入維持中（有效至 ${hh}:${mm}，剩餘 ${h} 小時 ${m} 分）`;
+      };
+      updateLabel();
+      state.sessionTimer = setInterval(updateLabel, 30000);
+    }
+
+    function handleSessionExpired(message) {
+      if (state.sessionTimer) clearInterval(state.sessionTimer);
+      clearStoredSession();
+      stopMic();
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      state.token = '';
+      state.expiresAt = 0;
+      state.user = null;
+      document.getElementById('viewMap').classList.add('hidden');
+      document.getElementById('viewQuestion').classList.add('hidden');
+      document.getElementById('btnLogout').classList.add('hidden');
+      document.getElementById('viewLogin').classList.remove('hidden');
+      document.getElementById('loginMsg').textContent = message || '登入已過期，請重新輸入員編登入。';
+    }
+
+    async function loginUser() {
+      const empId = document.getElementById('inputEmpId').value.trim().toUpperCase();
+      const msg = document.getElementById('loginMsg');
+      msg.textContent = '';
+      if (!empId) { msg.textContent = '請輸入員工編號！'; return; }
+
+      const btn = document.getElementById('btnLogin');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> 核對人員名單並登入中...';
+
+      try {
+        const res = await callApi('login', { empId });
+        btn.disabled = false;
+        btn.textContent = '登入並載入我的闖關進度';
+        if (!res.ok) { msg.textContent = res.message || '登入失敗'; return; }
+        applyLoggedInSession(res);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = '登入並載入我的闖關進度';
+        msg.textContent = '連線發生錯誤：' + err.message;
+      }
+    }
+
+    function logoutUser() {
+      const oldToken = state.token;
+      if (oldToken) {
+        callApi('logout', { token: oldToken }).catch(() => {});
+      }
+      if (state.sessionTimer) clearInterval(state.sessionTimer);
+      clearStoredSession();
+      stopMic();
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      state.token = '';
+      state.expiresAt = 0;
+      state.user = null;
+      state.progress = null;
+      document.getElementById('inputEmpId').value = '';
+      document.getElementById('loginMsg').textContent = '';
+      document.getElementById('viewMap').classList.add('hidden');
+      document.getElementById('viewQuestion').classList.add('hidden');
+      document.getElementById('btnLogout').classList.add('hidden');
+      document.getElementById('viewLogin').classList.remove('hidden');
+    }
+
+    function showMap() {
+      stopMic();
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      document.getElementById('viewLogin').classList.add('hidden');
+      document.getElementById('viewQuestion').classList.add('hidden');
+      document.getElementById('viewMap').classList.remove('hidden');
+      renderMap();
+    }
+
+    function renderMap() {
+      const p = state.progress;
+      const u = state.user || {};
+      const metaParts = [u.deptGroup, u.title].filter(Boolean);
+      document.getElementById('lblUserMeta').textContent = metaParts.length ? `特訓人員｜${metaParts.join('・')}` : '目前特訓人員';
+      document.getElementById('lblUserTitle').textContent = `${p.empId}・${p.empName}`;
+
+      const pct = Math.round((p.completedCount / 20) * 100);
+      document.getElementById('lblProgressText').textContent = `已通過 ${p.completedCount} / 20 題（${pct}%｜及格 70 分）`;
+      document.getElementById('lblAvgScore').textContent = `平均最高分：${p.averageScore} 分`;
+      document.getElementById('progressFill').style.width = pct + '%';
+
+      const stBadge = document.getElementById('lblStatusBadge');
+      stBadge.textContent = p.status;
+      stBadge.className = p.completedCount >= 20 ? 'badge badge-ok' : 'badge badge-warn';
+
+      document.getElementById('btnCert').classList.toggle('hidden', p.completedCount < 20);
+
+      const grid = document.getElementById('stageGrid');
+      grid.innerHTML = '';
+      STAGES.forEach(st => {
+        const card = document.createElement('div');
+        card.className = 'stage-card';
+        let dotsHtml = '';
+        let stagePassed = 0;
+        for (let id = st.range[0]; id <= st.range[1]; id++) {
+          const best = Number((p.bestScores && p.bestScores[String(id)]) || 0);
+          let cls = 'q-dot';
+          let sub = '未考';
+          if (best >= 70) { cls += ' passed'; sub = best + '分'; stagePassed++; }
+          else if (best > 0) { cls += ' tried'; sub = best + '分'; }
+          dotsHtml += `<button class="${cls}" onclick="openQuestion(${id})">${id}<small>${sub}</small></button>`;
+        }
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div class="stage-title">${st.title}</div>
+            <span class="badge ${stagePassed===5?'badge-ok':''}">${stagePassed}/5</span>
+          </div>
+          <div class="stage-desc">${st.desc}</div>
+          <div class="dots-row">${dotsHtml}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function startNextUnfinished() {
+      const best = (state.progress && state.progress.bestScores) || {};
+      for (let i = 1; i <= 20; i++) {
+        if (Number(best[String(i)] || 0) < 70) {
+          openQuestion(i);
+          return;
+        }
+      }
+      openQuestion(1);
+    }
+
+    function openQuestion(qId) {
+      stopMic();
+      state.currentQId = qId;
+      const item = QUESTIONS.find(x => x.id === qId);
+      document.getElementById('viewMap').classList.add('hidden');
+      document.getElementById('viewQuestion').classList.remove('hidden');
+
+      document.getElementById('lblQStage').textContent = item.stage;
+      const tBadge = document.getElementById('lblQType');
+      tBadge.textContent = item.type;
+      tBadge.className = item.type.includes('4C') ? 'badge badge-4c' : 'badge badge-std';
+
+      document.getElementById('lblQNumber').textContent = `第 ${item.id} / 20 題`;
+      document.getElementById('lblAvatar').textContent = item.avatar;
+      document.getElementById('lblQuestionText').textContent = '「' + item.q + '」';
+      document.getElementById('txtAnswer').value = '';
+      document.getElementById('resultBox').classList.add('hidden');
+      document.getElementById('stdAnswerBox').classList.add('hidden');
+      document.getElementById('btnToggleStd').textContent = '📖 查看參考標準口語版';
+      document.getElementById('micStatus').textContent = '點擊大圓形麥克風開始開口回答（講完再按一次停止）';
+      document.getElementById('micStatus').className = 'mic-tip';
+
+      speakQuestion();
+    }
+
+    function speakQuestion() {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const item = QUESTIONS.find(x => x.id === state.currentQId);
+      const u = new SpeechSynthesisUtterance(item.q);
+      u.lang = 'zh-TW';
+      u.rate = state.ttsRates[state.rateIdx];
+      window.speechSynthesis.speak(u);
+    }
+
+    function cycleSpeed() {
+      state.rateIdx = (state.rateIdx + 1) % state.ttsRates.length;
+      document.getElementById('btnSpeed').textContent = `語速 ${state.ttsRates[state.rateIdx]}x`;
+      speakQuestion();
+    }
+
+    // 獨立網頁完整支援瀏覽器原生麥克風語音辨識（含 Android 防重複疊字修正）
+    function toggleMic() {
+      if (state.isRecording) {
+        stopMic();
+        return;
+      }
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        document.getElementById('micFallbackHint').classList.remove('hidden');
+        document.getElementById('micStatus').textContent = '此瀏覽器不支援語音辨識，建議改用 Chrome / Safari，或點輸入框用鍵盤麥克風';
+        return;
+      }
+
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+      const rec = new SR();
+      rec.lang = 'zh-TW';
+      rec.continuous = true;
+      rec.interimResults = true;
+      state.recognition = rec;
+
+      const baseText = document.getElementById('txtAnswer').value.trim();
+
+      rec.onstart = () => {
+        state.isRecording = true;
+        document.getElementById('btnMic').classList.add('recording');
+        document.getElementById('btnMic').textContent = '⏹️';
+        const st = document.getElementById('micStatus');
+        st.textContent = '🔴 正在聆聽您說話... 講完請再點一下按鈕停止';
+        st.className = 'mic-tip active';
+      };
+
+      rec.onresult = e => {
+        let sessionFinal = '';
+        let sessionInterim = '';
+        for (let i = 0; i < e.results.length; i++) {
+          const transcript = e.results[i][0].transcript || '';
+          if (e.results[i].isFinal) sessionFinal += transcript;
+          else sessionInterim += transcript;
+        }
+        const combined = (sessionFinal + sessionInterim).trim();
+        document.getElementById('txtAnswer').value = baseText ? (baseText + ' ' + combined) : combined;
+      };
+
+      rec.onerror = e => {
+        stopMic();
+        const st = document.getElementById('micStatus');
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+          document.getElementById('micFallbackHint').classList.remove('hidden');
+          st.textContent = '⚠️ 麥克風權限被拒絕！請在瀏覽器網址列左側允許麥克風，或改用外部 Chrome / Safari 開啟';
+        } else if (e.error === 'no-speech') {
+          st.textContent = '沒有偵測到聲音，請靠近麥克風再試一次';
+        } else {
+          st.textContent = '語音錄製已結束，可直接微調文字或再點一次麥克風補錄';
+        }
+      };
+
+      rec.onend = () => {
+        if (state.isRecording) stopMic();
+      };
+
+      try {
+        rec.start();
+      } catch (err) {
+        document.getElementById('micFallbackHint').classList.remove('hidden');
+        stopMic();
+      }
+    }
+
+    function stopMic() {
+      state.isRecording = false;
+      const btn = document.getElementById('btnMic');
+      btn.classList.remove('recording');
+      btn.textContent = '🎙️';
+      const st = document.getElementById('micStatus');
+      if (st.className.includes('active')) {
+        st.textContent = '✅ 錄音完成！可微調同音錯字後按「送出評分」，或再點麥克風補充';
+        st.className = 'mic-tip';
+      }
+      if (state.recognition) {
+        try { state.recognition.stop(); } catch (e) {}
+        state.recognition = null;
+      }
+    }
+
+    function clearAnswer() {
+      stopMic();
+      document.getElementById('txtAnswer').value = '';
+    }
+
+    async function submitAnswer() {
+      stopMic();
+      const userAnswer = document.getElementById('txtAnswer').value.trim();
+      if (userAnswer.length < 2) {
+        alert('請先按下麥克風說話，或輸入您的回答再送出評分喔！');
+        return;
+      }
+
+      const item = QUESTIONS.find(x => x.id === state.currentQId);
+      const btn = document.getElementById('btnSubmit');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> 教練批改並存檔中...';
+
+      try {
+        const res = await callApi('grade', {
+          token: state.token,
+          questionId: item.id,
+          stage: item.stage,
+          qType: item.type,
+          question: item.q,
+          standardAnswer: item.std,
+          userAnswer: userAnswer,
+          forceOffline: document.getElementById('chkFastOffline').checked
+        });
+        btn.disabled = false;
+        btn.textContent = '送出評分 ✨';
+
+        if (res && res.expired) {
+          alert(res.message);
+          handleSessionExpired(res.message);
+          return;
+        }
+        if (!res.ok) { alert(res.message || '評分失敗'); return; }
+        state.progress = res.progress;
+        renderResult(res.result, item);
+        if (res.progress.completedCount >= 20 && !state.shownCert) {
+          state.shownCert = true;
+          setTimeout(openCertModal, 600);
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = '送出評分 ✨';
+        alert('雲端連線忙碌，請再按一次送出：' + err.message);
+      }
+    }
+
+    function renderResult(r, item) {
+      const box = document.getElementById('resultBox');
+      box.classList.remove('hidden');
+
+      const ring = document.getElementById('scoreRing');
+      ring.textContent = r.score;
+      ring.className = r.passed ? 'score-ring' : 'score-ring fail';
+
+      document.getElementById('lblPassTitle').textContent = r.passed ? '🎉 恭喜過關！進度已存入雲端' : '💪 差一點點就過關囉（70分及格）';
+      document.getElementById('lblUsedEngine').textContent = r.engine;
+
+      const cList = document.getElementById('criteriaList');
+      cList.innerHTML = '';
+      (r.criteria || []).forEach(c => {
+        const span = document.createElement('span');
+        span.className = c.pass ? 'crit-chip' : 'crit-chip miss';
+        span.textContent = (c.pass ? '✅ ' : '⬜ ') + c.label;
+        cList.appendChild(span);
+      });
+
+      document.getElementById('lblPositive').textContent = r.positive;
+      document.getElementById('lblSuggestion').textContent = r.suggestion;
+      document.getElementById('stdAnswerHtml').innerHTML = item.stdHtml;
+      document.getElementById('stdLegend').classList.toggle('hidden', !item.type.includes('4C'));
+
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function toggleStdAnswer() {
+      const box = document.getElementById('stdAnswerBox');
+      const hidden = box.classList.toggle('hidden');
+      document.getElementById('btnToggleStd').textContent = hidden ? '📖 查看參考標準口語版' : '📖 收合標準口語版';
+    }
+
+    function retryQuestion() {
+      document.getElementById('resultBox').classList.add('hidden');
+      document.getElementById('txtAnswer').value = '';
+    }
+
+    function goNextQuestion() {
+      const nextId = state.currentQId < 20 ? state.currentQId + 1 : 1;
+      openQuestion(nextId);
+    }
+
+    function openCertModal() {
+      const p = state.progress;
+      document.getElementById('certName').textContent = `${p.empId} ${p.empName}`;
+      document.getElementById('certStats').textContent = `完成題數：20 / 20 題｜平均最高分：${p.averageScore} 分｜完考時間：${p.updatedAt}`;
+      document.getElementById('certModal').classList.remove('hidden');
+    }
+    function closeCertModal() { document.getElementById('certModal').classList.add('hidden'); }
+
+    // 管理者後台
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.remove('hidden');
+      document.getElementById('inputAdminGasUrl').value = state.gasUrl;
+      if (state.adminPwd) {
+        loadAdminData();
+      }
+    }
+    function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); }
+
+    async function loadAdminData() {
+      const pwd = state.adminPwd || document.getElementById('inputAdminPwd').value;
+      const msg = document.getElementById('adminAuthMsg');
+      msg.textContent = '載入中...';
+      try {
+        const res = await callApi('adminData', { password: pwd });
+        if (!res.ok) { msg.textContent = res.message; return; }
+        state.adminPwd = pwd;
+        state.adminCache = res;
+        msg.textContent = '';
+        document.getElementById('adminAuthBox').classList.add('hidden');
+        document.getElementById('adminContent').classList.remove('hidden');
+        renderAdmin(res);
+      } catch (err) {
+        msg.textContent = '讀取失敗：' + err.message;
+      }
+    }
+
+    function setAdminFilter(mode, btn) {
+      state.adminFilter = mode;
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (state.adminCache) renderAdminUsersTable(state.adminCache.users);
+    }
+
+    function getFilteredUsers(users) {
+      const f = state.adminFilter;
+      if (f === 'pharmacist') return users.filter(u => String(u.title || '').includes('藥師'));
+      if (f === 'unfinished') return users.filter(u => u.completedCount < 20);
+      if (f === 'done') return users.filter(u => u.completedCount >= 20);
+      return users;
+    }
+
+    function renderAdminUsersTable(allUsers) {
+      const list = getFilteredUsers(allUsers);
+      document.getElementById('tblUsers').innerHTML = list.length ? list.map(u => {
+        const badgeCls = u.status === '已完考' ? 'badge-ok' : (u.status === '進行中' ? 'badge-warn' : 'badge-gray');
+        const groupText = [u.deptGroup, u.title].filter(Boolean).join(' / ') || '-';
+        return `
+          <tr>
+            <td><strong>${esc(u.empId)}</strong></td>
+            <td>${esc(u.empName || '-')}</td>
+            <td>${esc(groupText)}</td>
+            <td>${u.completedCount} / ${u.totalQuestions} (${esc(u.rate)})</td>
+            <td>${u.avgScore || '-'}</td>
+            <td><span class="badge ${badgeCls}">${esc(u.status)}</span></td>
+            <td>${esc(u.updatedAt)}</td>
+          </tr>
+        `;
+      }).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);">目前篩選條件下無人員資料</td></tr>';
+    }
+
+    function renderAdmin(data) {
+      const alertEl = document.getElementById('adminStaffAlert');
+      if (!data.staffReady && data.staffError) {
+        alertEl.textContent = '⚠️ ' + data.staffError;
+        alertEl.classList.remove('hidden');
+      } else {
+        alertEl.classList.add('hidden');
+      }
+
+      const totalUsers = data.users.length;
+      const startedUsers = data.users.filter(u => u.status !== '尚未開始').length;
+      const doneUsers = data.users.filter(u => u.completedCount >= 20).length;
+      const scoredUsers = data.users.filter(u => u.avgScore > 0);
+      const avgAll = scoredUsers.length > 0 ? Math.round(scoredUsers.reduce((s, u) => s + u.avgScore, 0) / scoredUsers.length * 10) / 10 : 0;
+
+      document.getElementById('adminKpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-val">${totalUsers}</div><div class="kpi-label">名單內在職總數</div></div>
+        <div class="kpi-card"><div class="kpi-val">${startedUsers}</div><div class="kpi-label">已開始測驗人數</div></div>
+        <div class="kpi-card"><div class="kpi-val">${doneUsers} (${totalUsers ? Math.round(doneUsers/totalUsers*100) : 0}%)</div><div class="kpi-label">已完成全部 20 題</div></div>
+        <div class="kpi-card"><div class="kpi-val">${avgAll}</div><div class="kpi-label">作答平均最高分</div></div>
+      `;
+
+      renderAdminUsersTable(data.users);
+
+      document.getElementById('tblWeak').innerHTML = data.weakQuestions.length ? data.weakQuestions.map(w => `
+        <tr>
+          <td>Q${w.qId}</td>
+          <td>${esc(w.question)}</td>
+          <td>${w.attempts}</td>
+          <td>${w.avgScore}</td>
+          <td>${w.failRate}%</td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--muted);">尚無統計資料</td></tr>';
+
+      document.getElementById('tblLogs').innerHTML = data.logs.length ? data.logs.map(l => `
+        <tr>
+          <td style="white-space:nowrap;">${esc(l.timestamp)}</td>
+          <td>${esc(l.empId)} ${esc(l.empName)}</td>
+          <td>Q${l.qId}</td>
+          <td>${esc(l.userAnswer)}</td>
+          <td><strong style="color:${l.passed?'var(--green)':'var(--red)'}">${l.score}</strong></td>
+          <td>${esc(l.engine)}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted);">尚無明細紀錄</td></tr>';
+
+      document.getElementById('lblKeyStatus').innerHTML = data.hasApiKey
+        ? `<span class="badge badge-ok">已設定 Gemini API Key（${esc(data.maskedKey)}）</span>`
+        : `<span class="badge badge-warn">尚未設定（目前自動使用內建智慧離線評分引擎）</span>`;
+
+      document.getElementById('inputAdminGasUrl').value = state.gasUrl;
+    }
+
+    function switchAdminTab(name, btn) {
+      ['tabSummary', 'tabLogs', 'tabSettings'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById('tab' + name.charAt(0).toUpperCase() + name.slice(1)).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    async function saveApiKey(clearKey) {
+      const key = document.getElementById('inputApiKey').value.trim();
+      const msg = document.getElementById('settingsMsg');
+      msg.textContent = '儲存中...';
+      try {
+        const res = await callApi('saveSettings', { password: state.adminPwd, apiKey: key, clearKey });
+        msg.style.color = res.ok ? 'var(--green)' : 'var(--red)';
+        msg.textContent = res.message;
+        if (res.ok) {
+          document.getElementById('inputApiKey').value = '';
+          loadAdminData();
+        }
+      } catch (err) {
+        msg.style.color = 'var(--red)';
+        msg.textContent = '失敗：' + err.message;
+      }
+    }
+
+    async function testApiKey() {
+      const msg = document.getElementById('settingsMsg');
+      msg.style.color = 'var(--muted)';
+      msg.textContent = '正在測試 Gemini AI 連線...';
+      try {
+        const res = await callApi('testGemini', { password: state.adminPwd });
+        msg.style.color = res.ok ? 'var(--green)' : 'var(--orange)';
+        msg.textContent = res.message;
+      } catch (err) {
+        msg.style.color = 'var(--red)';
+        msg.textContent = '測試失敗：' + err.message;
+      }
+    }
+
+    function updateGasUrlFromAdmin() {
+      const val = document.getElementById('inputAdminGasUrl').value.trim();
+      if (!val.startsWith('https://script.google.com/')) {
+        alert('請輸入正確的 GAS 網頁應用程式網址');
+        return;
+      }
+      state.gasUrl = val;
+      try { localStorage.setItem(API_URL_STORAGE_KEY, val); } catch (e) {}
+      alert('已更新本機連線網址，將重新載入後台資料。');
+      loadAdminData();
+    }
+
+    function copyShareUrl() {
+      const base = window.location.origin + window.location.pathname;
+      const shareUrl = `${base}?api=${encodeURIComponent(state.gasUrl)}`;
+      navigator.clipboard.writeText(shareUrl)
+        .then(() => alert('已複製含後端設定的分享網址！直接發給同仁就能免設定使用。'))
+        .catch(() => prompt('請手動複製以下分享網址：', shareUrl));
+    }
+
+    function exportCsv() {
+      if (!state.adminCache || !state.adminCache.users.length) {
+        alert('目前尚無資料可匯出');
+        return;
+      }
+      const list = getFilteredUsers(state.adminCache.users);
+      const headers = ['員工編號', '姓名', '職能組別', '行政職稱', '已通過題數', '總題數', '完成率', '平均最高分', '完考狀態', '最後更新時間'];
+      const rows = list.map(u => [u.empId, u.empName, u.deptGroup, u.title, u.completedCount, u.totalQuestions, u.rate, u.avgScore, u.status, u.updatedAt]);
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '藥師神秘客特訓完考名單.csv';
+      a.click();
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+  </script>
+</body>
+</html>
