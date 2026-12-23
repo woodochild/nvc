@@ -400,9 +400,152 @@
       border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Gamification: Confetti, Stars, Reactions, Combo, Animations */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .combo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(249,115,22,0.3);
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .star-summary-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .q-dot {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      padding: 3px;
+    }
+    .q-dot.star3 {
+      background: linear-gradient(145deg, #fef9c3, #dcfce7);
+      border-color: #eab308;
+      color: #854d0e;
+      box-shadow: 0 2px 8px rgba(234,179,8,0.22);
+    }
+    .q-dot .dot-stars {
+      font-size: 10px;
+      letter-spacing: -1px;
+      line-height: 1;
+      margin: 1px 0;
+    }
+    .avatar.anim-pop {
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .avatar.anim-shake {
+      animation: shakeX 0.45s ease;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.6); opacity: 0.4; }
+      70% { transform: scale(1.16); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .patient-reaction {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      animation: popIn 0.35s ease;
+    }
+    .patient-reaction.tier-high {
+      background: linear-gradient(135deg, #fefce8, #f0fdf4);
+      border-color: #eab308;
+    }
+    .patient-reaction.tier-mid {
+      background: linear-gradient(135deg, #f0fdfa, #f8fafc);
+      border-color: #5eead4;
+    }
+    .patient-reaction.tier-low {
+      background: linear-gradient(135deg, #fef2f2, #fff7ed);
+      border-color: #fca5a5;
+    }
+    .reaction-face {
+      font-size: 38px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .reaction-body { flex: 1; }
+    .reaction-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .reaction-quote {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .score-ring.gold {
+      border-color: #eab308;
+      color: #854d0e;
+      background: linear-gradient(145deg, #fef9c3, #fef08a);
+      box-shadow: 0 0 0 4px rgba(234,179,8,0.18);
+    }
+    .tier-stars {
+      font-size: 20px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .tier-badge-gold { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
+    .tier-badge-mid { background: #dcfce7; color: #166534; }
+    .tier-badge-wolf { background: #fee2e2; color: #991b1b; }
+    .pb-banner {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #b45309;
+      background: #fef3c7;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas"></canvas>
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon">💊</div>
@@ -410,6 +553,7 @@
     </div>
     <div class="top-actions">
       <span id="engineBadge" class="badge badge-warn">🔄 連線檢查中</span>
+      <button id="btnSound" class="btn btn-outline btn-sm" onclick="toggleSound()" title="開關音效">🔊 音效開</button>
       <button id="btnAdmin" class="btn btn-outline btn-sm" onclick="openAdminModal()">🛡️ 管理者後台</button>
       <button id="btnLogout" class="btn btn-outline btn-sm hidden" onclick="logoutUser()">登出／切換員編</button>
     </div>
@@ -473,7 +617,12 @@
             <button class="btn btn-primary btn-sm" onclick="startNextUnfinished()">▶ 繼續挑戰下一題</button>
           </div>
         </div>
-        <div style="display:flex; justify-content:space-between; font-size:13px; margin-top:12px; font-weight:700;">
+        <div class="star-summary-row">
+          <span id="lblGiraffeRank" class="rank-pill">🌱 溝通見習生</span>
+          <span id="lblTotalStars" class="badge badge-warn">⭐ 0 / 60 顆星</span>
+          <span id="lblMapCombo" class="combo-pill hidden">🔥 連勝 0 題</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-top:10px; font-weight:700; flex-wrap:wrap; gap:6px;">
           <span id="lblProgressText">已通過 0 / 20 題（及格門檻 70 分）</span>
           <span id="lblAvgScore">平均最高分：0 分</span>
         </div>
@@ -496,7 +645,10 @@
       </div>
 
       <div class="card">
-        <div style="font-size:13px; color:var(--muted); font-weight:700;" id="lblQNumber">第 1 / 20 題</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="font-size:13px; color:var(--muted); font-weight:700;" id="lblQNumber">第 1 / 20 題</div>
+          <span id="lblQuestionCombo" class="combo-pill hidden">🔥 連勝 0 題</span>
+        </div>
 
         <div class="patient-box">
           <div class="avatar" id="lblAvatar">👵</div>
@@ -536,13 +688,29 @@
 
         <!-- 評分結果區 -->
         <div id="resultBox" class="result-box hidden">
+          <!-- 虛擬病患現場反應 -->
+          <div id="patientReactionBox" class="patient-reaction">
+            <div id="reactionFace" class="reaction-face">😊</div>
+            <div class="reaction-body">
+              <div class="reaction-tag">虛擬病患現場反應</div>
+              <div id="reactionQuote" class="reaction-quote"></div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="speakReaction()" title="聽病患反應">🔊</button>
+          </div>
+
           <div class="result-head">
             <div id="scoreRing" class="score-ring">0</div>
             <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <span id="lblStars" class="tier-stars"></span>
+                <span id="lblTierTitle" class="badge"></span>
+                <span id="lblResultCombo" class="combo-pill hidden"></span>
+              </div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <strong id="lblPassTitle" style="font-size:18px;"></strong>
+                <strong id="lblPassTitle" style="font-size:16px;"></strong>
                 <span id="lblUsedEngine" class="badge"></span>
               </div>
+              <div id="lblPersonalBest" class="pb-banner hidden"></div>
               <div class="criteria-list" id="criteriaList"></div>
             </div>
           </div>
@@ -598,7 +766,7 @@
       <!-- 密碼登入 -->
       <div id="adminAuthBox" style="margin-top:18px;">
         <div class="field">
-          <label>請輸入管理者密碼</label>
+          <label>請輸入管理者密碼（預設：pharmacy2026）</label>
           <input id="inputAdminPwd" type="password" class="input" placeholder="輸入密碼" />
         </div>
         <button class="btn btn-primary" onclick="loadAdminData()">驗證並開啟後台</button>
@@ -706,7 +874,7 @@
     // 【管理者必改設定】請將您的 Google Apps Script 網頁應用程式網址貼進下方引號內
     // 例如：const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbxxxx.../exec";
     // =========================================================================
-    const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbxG6Xl8yw9JbTcICnNlqbjfNmWSu8Sh-5LNoG9UcG8zjPZPdbPdcsnKu7w0UyRDL5ybfw/exec";
+    const DEFAULT_GAS_API_URL = "";
 
     const SESSION_STORAGE_KEY = 'PHARM_MYSTERY_SESSION_PLANB';
     const API_URL_STORAGE_KEY = 'PHARM_MYSTERY_GAS_URL_PLANB';
@@ -801,6 +969,283 @@
         stdHtml: '<span class="c-blue">不好意思讓您等這麼久，急著拿藥回去給家人吃一定很著急。</span>因為這份處方要磨粉分包，<span class="c-orange">為了讓每一包藥量都準確、吃得安心，</span>會比一般調劑久一點。<span class="c-green">領藥單方便借我看一下嗎？</span>我馬上幫您確認進度，好了立刻叫您！' }
     ];
 
+
+    // =========================================================================
+    // 遊戲化回饋資料：20 題專屬虛擬病患動態變臉與現場回應（依分數分三級）
+    // =========================================================================
+    const PATIENT_REACTIONS = {
+      1: {
+        high: { face: '😄', text: '「太清楚了！左後方往服務台走馬上就看到，謝謝你這麼親切！」' },
+        mid:  { face: '🙂', text: '「好的，我往藥局後方走看看，謝謝！」' },
+        low:  { face: '😕', text: '「蛤？所以到底是在幾樓、哪個方向？我還是找不到耶……」' }
+      },
+      2: {
+        high: { face: '🥰', text: '「原來 8 開頭是兒科！直接去 19 號窗口就對了，太感謝你！」' },
+        mid:  { face: '🙂', text: '「了解，那我去 19 號窗口領藥，謝謝。」' },
+        low:  { face: '😟', text: '「可是我抱著小朋友，到底要去幾號窗口啦？」' }
+      },
+      3: {
+        high: { face: '😄', text: '「還好有先問你！不用在這邊排隊，我直接上 4 樓打針，真省時間！」' },
+        mid:  { face: '🙂', text: '「喔喔，直接去 4 樓預防注射室就好，謝謝提醒。」' },
+        low:  { face: '😕', text: '「所以我是要排隊領藥，還是直接去打針？聽不太懂耶……」' }
+      },
+      4: {
+        high: { face: '😊', text: '「原來空針是在 1 樓藥局後方的注射室領，謝謝你講得這麼清楚！」' },
+        mid:  { face: '🙂', text: '「好，那我過去後方注射室拿，謝謝。」' },
+        low:  { face: '😕', text: '「那我到底要去哪裡領空針？可以講明確一點嗎？」' }
+      },
+      5: {
+        high: { face: '😄', text: '「先在窗口領藥，再帶針劑去後面注射室打針！順序超清楚，謝謝！」' },
+        mid:  { face: '🙂', text: '「好的，我先領完藥再去後面打針。」' },
+        low:  { face: '😟', text: '「我怕跑錯趟又要重排，到底是先領藥還是先打針呀？」' }
+      },
+      6: {
+        high: { face: '😊', text: '「原來不一定都是三次喔！麻煩你幫我看一下單子上的次數跟日期，真安心！」' },
+        mid:  { face: '🙂', text: '「了解，單子給你看一下，麻煩你了。」' },
+        low:  { face: '😕', text: '「別人都說可以領三次啊，你這樣講我還是不知道我這張能領幾次。」' }
+      },
+      7: {
+        high: { face: '🥰', text: '「哎呀原來看診當天就算第一次了！難怪我以為少一次，謝謝你還主動幫我算清楚！」' },
+        mid:  { face: '🙂', text: '「原來是扣掉看診那天喔，那單子給你幫我看一下。」' },
+        low:  { face: '😠', text: '「醫生明明開三個月，為什麼只剩兩次？你不要只說規定啦！」' }
+      },
+      8: {
+        high: { face: '😊', text: '「喔～原來慢箋是一個月領一次，下個月再回來拿就好，這樣藥也比較新鮮！」' },
+        mid:  { face: '🙂', text: '「好，那我下個月時間到再來領。」' },
+        low:  { face: '😕', text: '「那我剩下的兩個月藥怎麼辦？難道要重新掛號嗎？」' }
+      },
+      9: {
+        high: { face: '😄', text: '「記下來了！照單子上的日期帶健保卡跟慢箋回來領就好，謝謝你！」' },
+        mid:  { face: '🙂', text: '「好，下次記得帶健保卡跟這張單子，謝謝。」' },
+        low:  { face: '😟', text: '「那我下次到底要帶什麼證件、什麼時候來才對呀？」' }
+      },
+      10: {
+        high: { face: '😊', text: '「原來急診主要是先處理急性症狀，我回去吃完有需要再掛門診追蹤，謝謝你說明！」' },
+        mid:  { face: '🙂', text: '「了解，那我先吃這兩天看看，不行再看門診。」' },
+        low:  { face: '😤', text: '「我人都這麼不舒服了，只開兩天怎麼夠吃？你們都推給醫師嗎？」' }
+      },
+      11: {
+        high: { face: '🥰', text: '「還好有問你！藥袋給你，麻煩你幫我看什麼狀況要吃、要隔幾小時，這樣回家才安心！」' },
+        mid:  { face: '🙂', text: '「好的，那這包給你幫我確認一下怎麼吃。」' },
+        low:  { face: '😟', text: '「我知道有需要才吃啊，但我就是不知道什麼時候算『需要』嘛……」' }
+      },
+      12: {
+        high: { face: '🥰', text: '「你態度真好！我就是怕回家吃錯藥，藥袋在這裡，麻煩你幫我看看這幾顆！」' },
+        mid:  { face: '🙂', text: '「謝謝你願意幫忙，藥袋借你看，我想問這顆怎麼吃。」' },
+        low:  { face: '😕', text: '「看你好像很忙……算了，我自己回家看藥袋好了。」' }
+      },
+      13: {
+        high: { face: '😄', text: '「哇！你們 24 小時都能領藥喔！這樣我就能先趕去上班，晚上再帶卡來拿，太方便了！」' },
+        mid:  { face: '🙂', text: '「太好了，那我晚上再帶健保卡跟領藥單過來拿。」' },
+        low:  { face: '😤', text: '「我就趕時間不能等啊，晚上到底能不能來拿啦？」' }
+      },
+      14: {
+        high: { face: '🥰', text: '「可以幫我保留 3 天、還不用重排隊喔！那我明天有空再帶健保卡來拿，真的太貼心了！」' },
+        mid:  { face: '🙂', text: '「好，那我三天內帶健保卡跟領藥單來拿，謝謝。」' },
+        low:  { face: '😟', text: '「那我今天沒拿，藥會不會作廢？明天來還要重排嗎？」' }
+      },
+      15: {
+        high: { face: '😊', text: '「謝謝你體諒我趕時間，還馬上幫我查進度！我在旁邊稍微等一下沒關係！」' },
+        mid:  { face: '🙂', text: '「好的，那就麻煩你幫我確認一下進度。」' },
+        low:  { face: '😠', text: '「我車子真的臨停在外面會被開單啦！可以幫忙看一下快好了嗎？」' }
+      },
+      16: {
+        high: { face: '🥰', text: '「原來是這樣！你願意先幫我比對差在哪裡、還能幫我問醫師，我心裡踏實多了，藥袋給你！」' },
+        mid:  { face: '🙂', text: '「好吧，知道你們不能直接換，那麻煩你幫我看一下這兩次差在哪。」' },
+        low:  { face: '😠', text: '「我吃原本的都好好的，你們一句『不能換』就打發我，吃出問題誰負責？」' }
+      },
+      17: {
+        high: { face: '😄', text: '「哈哈原來是怕同名同姓拿錯藥喔！被你這樣一講我完全懂了，我的生日是……」' },
+        mid:  { face: '🙂', text: '「喔喔怕發錯人啦，好啦，我的出生年月日是……」' },
+        low:  { face: '😤', text: '「藥袋上面就寫著名字啊，每個人都要問一次真的很煩耶！」' }
+      },
+      18: {
+        high: { face: '😌', text: '「謝謝你這麼有誠意，還體諒我多跑一趟！藥袋跟處方箋都在這，麻煩你幫我對一下！」' },
+        mid:  { face: '🙂', text: '「好，單子跟藥袋給你，麻煩快點幫我核對看看。」' },
+        low:  { face: '😡', text: '「我都特地跑回來了，你這語氣好像懷疑是我自己弄丟一樣！」' }
+      },
+      19: {
+        high: { face: '😌', text: '「謝謝你願意先幫我調上次的紀錄查清楚！健保卡跟藥袋給你，麻煩你了！」' },
+        mid:  { face: '🙂', text: '「好，健保卡給你，麻煩你幫我查一下上次的紀錄。」' },
+        low:  { face: '😠', text: '「上次領回去真的少藥啊，你們都不查清楚就直接推託嗎？」' }
+      },
+      20: {
+        high: { face: '🥰', text: '「原來磨粉分包這麼講究，是為了讓小朋友每一包藥量都準確！領藥單給你，辛苦你們了！」' },
+        mid:  { face: '🙂', text: '「原來磨粉要比較久喔，領藥單給你，麻煩幫我看一下進度。」' },
+        low:  { face: '😤', text: '「小朋友都在發燒哭鬧了，還要等這麼久，到底還要幾分鐘啦！」' }
+      }
+    };
+
+    const SOUND_PREF_KEY = 'PHARM_MYSTERY_SOUND_ON';
+    const COMBO_STORAGE_PREFIX = 'PHARM_MYSTERY_COMBO_';
+
+    function getStarsForScore(score) {
+      const s = Number(score) || 0;
+      if (s >= 90) return 3;
+      if (s >= 80) return 2;
+      if (s >= 70) return 1;
+      return 0;
+    }
+
+    function getTierMeta(score) {
+      const s = Number(score) || 0;
+      if (s >= 90) return { tier: 'high', stars: 3, starsText: '⭐⭐⭐', title: '🦒 金牌長頸鹿', badgeCls: 'tier-badge-gold', ringCls: 'gold', passTitle: '🎉 滿分級安撫！進度已存入雲端' };
+      if (s >= 80) return { tier: 'mid',  stars: 2, starsText: '⭐⭐☆', title: '🦒 暖心長頸鹿', badgeCls: 'tier-badge-mid',  ringCls: '',     passTitle: '👏 恭喜過關！再加一點溫度就能拿三星' };
+      if (s >= 70) return { tier: 'mid',  stars: 1, starsText: '⭐☆☆', title: '🌱 善意新手',   badgeCls: 'tier-badge-mid',  ringCls: '',     passTitle: '✅ 恭喜及格！可以挑戰重講衝 90 分三星' };
+      return             { tier: 'low',  stars: 0, starsText: '☆☆☆', title: '🐺 差點變野狼囉', badgeCls: 'tier-badge-wolf', ringCls: 'fail', passTitle: '💪 差一點點（70分及格），再試一次安撫病患！' };
+    }
+
+    function getOverallRank(totalStars) {
+      if (totalStars >= 60) return '👑 滿星傳奇長頸鹿';
+      if (totalStars >= 45) return '🦒✨ 金牌長頸鹿';
+      if (totalStars >= 25) return '🦒 暖心長頸鹿';
+      if (totalStars >= 10) return '🌿 溫柔藥師';
+      return '🌱 溝通見習生';
+    }
+
+    // Web Audio API 輕量音效合成器（免外部音檔）
+    let audioCtx = null;
+    function getSoundEnabled() {
+      try { return localStorage.getItem(SOUND_PREF_KEY) !== '0'; } catch (e) { return true; }
+    }
+    function updateSoundButton() {
+      const on = getSoundEnabled();
+      const btn = document.getElementById('btnSound');
+      if (btn) btn.textContent = on ? '🔊 音效開' : '🔇 靜音';
+    }
+    function toggleSound() {
+      const next = !getSoundEnabled();
+      try { localStorage.setItem(SOUND_PREF_KEY, next ? '1' : '0'); } catch (e) {}
+      updateSoundButton();
+      if (next) playSound('pass');
+    }
+    function playSound(kind) {
+      if (!getSoundEnabled()) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const playTone = (freq, startOffset, duration, type = 'triangle', peak = 0.14) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(0.001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(peak, now + startOffset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration + 0.02);
+        };
+        if (kind === 'fanfare') {
+          playTone(523.25, 0.00, 0.16, 'triangle', 0.15); // C5
+          playTone(659.25, 0.11, 0.16, 'triangle', 0.15); // E5
+          playTone(783.99, 0.22, 0.18, 'triangle', 0.16); // G5
+          playTone(1046.5, 0.34, 0.42, 'triangle', 0.18); // C6
+        } else if (kind === 'pass') {
+          playTone(523.25, 0.00, 0.15, 'sine', 0.13);
+          playTone(783.99, 0.12, 0.28, 'sine', 0.14);
+        } else {
+          playTone(329.63, 0.00, 0.16, 'sine', 0.10);
+          playTone(261.63, 0.14, 0.24, 'sine', 0.09);
+        }
+      } catch (e) {}
+    }
+
+    // 輕量彩色紙花動畫（90分三星與完考證書觸發）
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#facc15', '#14b8a6', '#fb7185', '#60a5fa', '#a78bfa', '#34d399', '#fb923c'];
+      const pieces = [];
+      for (let i = 0; i < 95; i++) {
+        pieces.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.35 + (Math.random() - 0.5) * 60,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 13 - 4,
+          size: 6 + Math.random() * 6,
+          color: colors[i % colors.length],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 14,
+          life: 1
+        });
+      }
+      let frame = 0;
+      function tick() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.36;
+          p.vx *= 0.99;
+          p.rot += p.vrot;
+          if (frame > 85) p.life -= 0.03;
+          if (p.life > 0 && p.y < canvas.height + 30) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          }
+        }
+        if (alive && frame < 140) {
+          requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function loadUserCombo(empId) {
+      try {
+        const raw = localStorage.getItem(COMBO_STORAGE_PREFIX + empId);
+        if (!raw) return { combo: 0, maxCombo: 0 };
+        const obj = JSON.parse(raw);
+        return { combo: Number(obj.combo) || 0, maxCombo: Number(obj.maxCombo) || 0 };
+      } catch (e) { return { combo: 0, maxCombo: 0 }; }
+    }
+
+    function saveUserCombo(empId, combo, maxCombo) {
+      try {
+        localStorage.setItem(COMBO_STORAGE_PREFIX + empId, JSON.stringify({ combo, maxCombo }));
+      } catch (e) {}
+    }
+
+    function speakReaction() {
+      if (!window.speechSynthesis || !state.lastReactionText) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(state.lastReactionText.replace(/[「」]/g, ''));
+      u.lang = 'zh-TW';
+      u.rate = state.ttsRates[state.rateIdx];
+      window.speechSynthesis.speak(u);
+    }
+
+    function animateScoreNumber(el, targetScore) {
+      const duration = 450;
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(targetScore * eased);
+        if (t < 1) requestAnimationFrame(step);
+        else el.textContent = targetScore;
+      }
+      requestAnimationFrame(step);
+    }
+
     const state = {
       gasUrl: '',
       token: '',
@@ -816,7 +1261,10 @@
       adminCache: null,
       adminFilter: 'all',
       shownCert: false,
-      sessionTimer: null
+      sessionTimer: null,
+      combo: 0,
+      maxCombo: 0,
+      lastReactionText: ''
     };
 
     function resolveGasUrl() {
@@ -891,6 +1339,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      updateSoundButton();
       // 偵測 LINE 內建瀏覽器，主動提示改用系統預設瀏覽器開啟
       if (/Line\//i.test(navigator.userAgent || '')) {
         document.getElementById('lineBrowserWarn').classList.remove('hidden');
@@ -1000,6 +1449,9 @@
       state.user = res.user;
       state.progress = res.progress;
       state.shownCert = (res.progress.completedCount >= 20);
+      const savedCombo = loadUserCombo(res.progress.empId);
+      state.combo = savedCombo.combo;
+      state.maxCombo = savedCombo.maxCombo;
       saveStoredSession(res.token, res.expiresAt);
       document.getElementById('btnLogout').classList.remove('hidden');
       startSessionCountdown();
@@ -1103,6 +1555,21 @@
       document.getElementById('lblUserMeta').textContent = metaParts.length ? `特訓人員｜${metaParts.join('・')}` : '目前特訓人員';
       document.getElementById('lblUserTitle').textContent = `${p.empId}・${p.empName}`;
 
+      let totalStars = 0;
+      for (let i = 1; i <= 20; i++) {
+        totalStars += getStarsForScore(p.bestScores && p.bestScores[String(i)]);
+      }
+
+      document.getElementById('lblGiraffeRank').textContent = getOverallRank(totalStars);
+      document.getElementById('lblTotalStars').textContent = `⭐ ${totalStars} / 60 顆星`;
+      const mapComboEl = document.getElementById('lblMapCombo');
+      if (state.combo >= 2) {
+        mapComboEl.textContent = `🔥 連勝 ${state.combo} 題`;
+        mapComboEl.classList.remove('hidden');
+      } else {
+        mapComboEl.classList.add('hidden');
+      }
+
       const pct = Math.round((p.completedCount / 20) * 100);
       document.getElementById('lblProgressText').textContent = `已通過 ${p.completedCount} / 20 題（${pct}%｜及格 70 分）`;
       document.getElementById('lblAvgScore').textContent = `平均最高分：${p.averageScore} 分`;
@@ -1121,18 +1588,24 @@
         card.className = 'stage-card';
         let dotsHtml = '';
         let stagePassed = 0;
+        let stageStars = 0;
         for (let id = st.range[0]; id <= st.range[1]; id++) {
           const best = Number((p.bestScores && p.bestScores[String(id)]) || 0);
+          const stars = getStarsForScore(best);
+          stageStars += stars;
           let cls = 'q-dot';
           let sub = '未考';
-          if (best >= 70) { cls += ' passed'; sub = best + '分'; stagePassed++; }
-          else if (best > 0) { cls += ' tried'; sub = best + '分'; }
-          dotsHtml += `<button class="${cls}" onclick="openQuestion(${id})">${id}<small>${sub}</small></button>`;
+          let starStr = '';
+          if (stars === 3) { cls += ' star3'; sub = best + '分'; starStr = '★★★'; stagePassed++; }
+          else if (stars === 2) { cls += ' passed'; sub = best + '分'; starStr = '★★'; stagePassed++; }
+          else if (stars === 1) { cls += ' passed'; sub = best + '分'; starStr = '★'; stagePassed++; }
+          else if (best > 0) { cls += ' tried'; sub = best + '分'; starStr = '🐺'; }
+          dotsHtml += `<button class="${cls}" onclick="openQuestion(${id})"><span>${id}</span>${starStr ? `<span class="dot-stars">${starStr}</span>` : ''}<small>${sub}</small></button>`;
         }
         card.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <div class="stage-title">${st.title}</div>
-            <span class="badge ${stagePassed===5?'badge-ok':''}">${stagePassed}/5</span>
+            <span class="badge ${stagePassed===5?'badge-ok':''}">${stagePassed}/5｜⭐${stageStars}</span>
           </div>
           <div class="stage-desc">${st.desc}</div>
           <div class="dots-row">${dotsHtml}</div>
@@ -1165,7 +1638,16 @@
       tBadge.className = item.type.includes('4C') ? 'badge badge-4c' : 'badge badge-std';
 
       document.getElementById('lblQNumber').textContent = `第 ${item.id} / 20 題`;
-      document.getElementById('lblAvatar').textContent = item.avatar;
+      const qComboEl = document.getElementById('lblQuestionCombo');
+      if (state.combo >= 2) {
+        qComboEl.textContent = `🔥 連勝 ${state.combo} 題中`;
+        qComboEl.classList.remove('hidden');
+      } else {
+        qComboEl.classList.add('hidden');
+      }
+      const avEl = document.getElementById('lblAvatar');
+      avEl.textContent = item.avatar;
+      avEl.className = 'avatar';
       document.getElementById('lblQuestionText').textContent = '「' + item.q + '」';
       document.getElementById('txtAnswer').value = '';
       document.getElementById('resultBox').classList.add('hidden');
@@ -1295,7 +1777,12 @@
       const item = QUESTIONS.find(x => x.id === state.currentQId);
       const btn = document.getElementById('btnSubmit');
       btn.disabled = true;
-      btn.innerHTML = '<span class="spinner"></span> 教練批改並存檔中...';
+      let waitSec = 0;
+      btn.innerHTML = '<span class="spinner"></span> 教練批改中 (0s)...';
+      const waitTimer = setInterval(() => {
+        waitSec++;
+        btn.innerHTML = `<span class="spinner"></span> 教練批改中 (${waitSec}s)...`;
+      }, 1000);
 
       try {
         const res = await callApi('grade', {
@@ -1307,7 +1794,8 @@
           standardAnswer: item.std,
           userAnswer: userAnswer,
           forceOffline: document.getElementById('chkFastOffline').checked
-        });
+        }, 35000);
+        clearInterval(waitTimer);
         btn.disabled = false;
         btn.textContent = '送出評分 ✨';
 
@@ -1317,29 +1805,106 @@
           return;
         }
         if (!res.ok) { alert(res.message || '評分失敗'); return; }
+        const prevBest = Number((state.progress && state.progress.bestScores && state.progress.bestScores[String(item.id)]) || 0);
         state.progress = res.progress;
-        renderResult(res.result, item);
+        renderResult(res.result, item, prevBest);
         if (res.progress.completedCount >= 20 && !state.shownCert) {
           state.shownCert = true;
           setTimeout(openCertModal, 600);
         }
       } catch (err) {
+        clearInterval(waitTimer);
         btn.disabled = false;
         btn.textContent = '送出評分 ✨';
-        alert('雲端連線忙碌，請再按一次送出：' + err.message);
+        alert('雲端連線較慢，您剛才說的內容已保留，請再按一次「送出評分」（或勾選極速離線模式）：' + err.message);
       }
     }
 
-    function renderResult(r, item) {
+    function renderResult(r, item, prevBest = 0) {
       const box = document.getElementById('resultBox');
       box.classList.remove('hidden');
 
-      const ring = document.getElementById('scoreRing');
-      ring.textContent = r.score;
-      ring.className = r.passed ? 'score-ring' : 'score-ring fail';
+      const meta = getTierMeta(r.score);
 
-      document.getElementById('lblPassTitle').textContent = r.passed ? '🎉 恭喜過關！進度已存入雲端' : '💪 差一點點就過關囉（70分及格）';
-      document.getElementById('lblUsedEngine').textContent = r.engine;
+      // 1. 更新連勝 Combo
+      if (r.passed) {
+        state.combo = (state.combo || 0) + 1;
+        if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+      } else {
+        state.combo = 0;
+      }
+      if (state.progress && state.progress.empId) {
+        saveUserCombo(state.progress.empId, state.combo, state.maxCombo);
+      }
+
+      // 更新題目頁上方連勝標籤
+      const qComboEl = document.getElementById('lblQuestionCombo');
+      if (state.combo >= 2) {
+        qComboEl.textContent = `🔥 連勝 ${state.combo} 題中`;
+        qComboEl.classList.remove('hidden');
+      } else {
+        qComboEl.classList.add('hidden');
+      }
+
+      // 2. 虛擬病患動態變臉與現場反應
+      const reactSet = PATIENT_REACTIONS[item.id] || {
+        high: { face: '😄', text: '「謝謝你這麼親切又清楚，我安心多了！」' },
+        mid:  { face: '🙂', text: '「好的，我了解了，謝謝你。」' },
+        low:  { face: '😟', text: '「這樣講我還是不太放心耶，可以再說明清楚一點嗎？」' }
+      };
+      const react = reactSet[meta.tier];
+      state.lastReactionText = react.text;
+
+      const reactBox = document.getElementById('patientReactionBox');
+      reactBox.className = 'patient-reaction tier-' + meta.tier;
+      document.getElementById('reactionFace').textContent = react.face;
+      document.getElementById('reactionQuote').textContent = react.text;
+
+      // 同步讓上方病患頭像跟著變臉並做動畫
+      const avEl = document.getElementById('lblAvatar');
+      avEl.textContent = react.face;
+      avEl.className = 'avatar ' + (r.passed ? 'anim-pop' : 'anim-shake');
+
+      // 3. 分數圓環動畫＋星等＋長頸鹿／野狼稱號
+      const ring = document.getElementById('scoreRing');
+      ring.className = 'score-ring' + (meta.ringCls ? ' ' + meta.ringCls : '');
+      animateScoreNumber(ring, r.score);
+
+      document.getElementById('lblStars').textContent = meta.starsText;
+      const tierEl = document.getElementById('lblTierTitle');
+      tierEl.textContent = meta.title;
+      tierEl.className = 'badge ' + meta.badgeCls;
+
+      const resComboEl = document.getElementById('lblResultCombo');
+      if (state.combo >= 2) {
+        const hype = state.combo >= 5 ? '超神連勝' : '連勝安撫';
+        resComboEl.textContent = `🔥 ${hype} ${state.combo} 題！`;
+        resComboEl.classList.remove('hidden');
+      } else {
+        resComboEl.classList.add('hidden');
+      }
+
+      document.getElementById('lblPassTitle').textContent = meta.passTitle;
+      document.getElementById('lblUsedEngine').textContent = r.elapsedSec ? `${r.engine}・${r.elapsedSec}秒` : r.engine;
+
+      // 4. 破個人最高分紀錄提示
+      const pbEl = document.getElementById('lblPersonalBest');
+      if (prevBest > 0 && r.score > prevBest) {
+        pbEl.textContent = `🚀 突破本題個人新高！（${prevBest} 分 → ${r.score} 分）`;
+        pbEl.classList.remove('hidden');
+      } else {
+        pbEl.classList.add('hidden');
+      }
+
+      // 5. 音效與紙花慶祝
+      if (r.score >= 90) {
+        playSound('fanfare');
+        launchConfetti();
+      } else if (r.passed) {
+        playSound('pass');
+      } else {
+        playSound('retry');
+      }
 
       const cList = document.getElementById('criteriaList');
       cList.innerHTML = '';
@@ -1376,9 +1941,15 @@
 
     function openCertModal() {
       const p = state.progress;
-      document.getElementById('certName').textContent = `${p.empId} ${p.empName}`;
-      document.getElementById('certStats').textContent = `完成題數：20 / 20 題｜平均最高分：${p.averageScore} 分｜完考時間：${p.updatedAt}`;
+      let totalStars = 0;
+      for (let i = 1; i <= 20; i++) {
+        totalStars += getStarsForScore(p.bestScores && p.bestScores[String(i)]);
+      }
+      document.getElementById('certName').textContent = `${p.empId} ${p.empName}｜${getOverallRank(totalStars)}`;
+      document.getElementById('certStats').textContent = `獲得星數：⭐ ${totalStars} / 60 顆星｜平均最高分：${p.averageScore} 分｜完考時間：${p.updatedAt}`;
       document.getElementById('certModal').classList.remove('hidden');
+      playSound('fanfare');
+      launchConfetti();
     }
     function closeCertModal() { document.getElementById('certModal').classList.add('hidden'); }
 
