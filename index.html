@@ -766,7 +766,7 @@
       <!-- 密碼登入 -->
       <div id="adminAuthBox" style="margin-top:18px;">
         <div class="field">
-          <label>請輸入管理者密碼（預設：pharmacy2026）</label>
+          <label>請輸入管理者密碼</label>
           <input id="inputAdminPwd" type="password" class="input" placeholder="輸入密碼" />
         </div>
         <button class="btn btn-primary" onclick="loadAdminData()">驗證並開啟後台</button>
@@ -874,7 +874,7 @@
     // 【管理者必改設定】請將您的 Google Apps Script 網頁應用程式網址貼進下方引號內
     // 例如：const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbxxxx.../exec";
     // =========================================================================
-    const DEFAULT_GAS_API_URL = "";
+    const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbxG6Xl8yw9JbTcICnNlqbjfNmWSu8Sh-5LNoG9UcG8zjPZPdbPdcsnKu7w0UyRDL5ybfw/exec";
 
     const SESSION_STORAGE_KEY = 'PHARM_MYSTERY_SESSION_PLANB';
     const API_URL_STORAGE_KEY = 'PHARM_MYSTERY_GAS_URL_PLANB';
@@ -1117,6 +1117,35 @@
       const next = !getSoundEnabled();
       try { localStorage.setItem(SOUND_PREF_KEY, next ? '1' : '0'); } catch (e) {}
       updateSoundButton();
+      // 防止手機按返回鍵直接關掉網頁，改為在關卡地圖與題目之間返回
+      window.addEventListener('popstate', (ev) => {
+        if (!state.token) return;
+        const st = ev.state;
+        state._suppressPopstate = true;
+        try {
+          if (!document.getElementById('adminModal').classList.contains('hidden')) {
+            closeAdminModal();
+            pushNavState(document.getElementById('viewQuestion').classList.contains('hidden') ? 'map' : 'question', state.currentQId);
+            return;
+          }
+          if (!document.getElementById('certModal').classList.contains('hidden')) {
+            closeCertModal();
+            pushNavState('map', null);
+            return;
+          }
+          if (st && st.view === 'question' && st.qId) {
+            openQuestion(Number(st.qId), true);
+          } else if (!document.getElementById('viewQuestion').classList.contains('hidden')) {
+            showMap(true);
+          } else {
+            // 已在關卡地圖時再按返回，補推一筆狀態避免直接離開網頁
+            pushNavState('map', null);
+          }
+        } finally {
+          setTimeout(() => { state._suppressPopstate = false; }, 50);
+        }
+      });
+
       if (next) playSound('pass');
     }
     function playSound(kind) {
@@ -1539,13 +1568,24 @@
       document.getElementById('viewLogin').classList.remove('hidden');
     }
 
-    function showMap() {
+    function pushNavState(viewName, qId) {
+      try {
+        if (state._suppressPopstate) return;
+        const payload = { view: viewName, qId: qId || null };
+        if (window.history && window.history.pushState) {
+          window.history.pushState(payload, '', window.location.href);
+        }
+      } catch (e) {}
+    }
+
+    function showMap(fromPopstate) {
       stopMic();
       if (window.speechSynthesis) window.speechSynthesis.cancel();
       document.getElementById('viewLogin').classList.add('hidden');
       document.getElementById('viewQuestion').classList.add('hidden');
       document.getElementById('viewMap').classList.remove('hidden');
       renderMap();
+      if (!fromPopstate) pushNavState('map', null);
     }
 
     function renderMap() {
@@ -1625,7 +1665,7 @@
       openQuestion(1);
     }
 
-    function openQuestion(qId) {
+    function openQuestion(qId, fromPopstate) {
       stopMic();
       state.currentQId = qId;
       const item = QUESTIONS.find(x => x.id === qId);
@@ -1655,6 +1695,7 @@
       document.getElementById('btnToggleStd').textContent = '📖 查看參考標準口語版';
       document.getElementById('micStatus').textContent = '點擊大圓形麥克風開始開口回答（講完再按一次停止）';
       document.getElementById('micStatus').className = 'mic-tip';
+      if (!fromPopstate) pushNavState('question', qId);
 
       speakQuestion();
     }
@@ -1859,6 +1900,11 @@
       reactBox.className = 'patient-reaction tier-' + meta.tier;
       document.getElementById('reactionFace').textContent = react.face;
       document.getElementById('reactionQuote').textContent = react.text;
+
+      // 自動朗讀病患回覆（延遲 350ms 避免與音效重疊）
+      if (getSoundEnabled()) {
+        setTimeout(() => speakReaction(), 350);
+      }
 
       // 同步讓上方病患頭像跟著變臉並做動畫
       const avEl = document.getElementById('lblAvatar');
